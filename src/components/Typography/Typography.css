@@ -1,0 +1,13 @@
+/* Typography helpers */
+
+.rui-display-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.rui-terminal-text {
+  font-family: var(--font-terminal);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}

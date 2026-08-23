@@ -1,0 +1,45 @@
+/* Page header - title, description, actions */
+
+.rui-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.rui-page-header > div:first-child {
+  /* Shrinkable, so a long series title wraps instead of crushing the
+     actions or pushing them off the row. */
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.rui-page-header h1 {
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.rui-page-description {
+  color: var(--color-text-muted);
+  font-family: var(--font-terminal);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.rui-page-header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .rui-page-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

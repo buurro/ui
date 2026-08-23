@@ -1,0 +1,39 @@
+/* Hero - pixel-font title with terminal tagline */
+
+.rui-hero {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.rui-hero-title {
+  font-size: 1.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .rui-hero-title {
+  text-shadow: 0 0 20px var(--color-glow);
+}
+
+.rui-hero-subtitle {
+  color: var(--color-text-muted);
+  font-family: var(--font-terminal);
+  font-size: 1.5rem;
+  margin: 1rem 0 0;
+  letter-spacing: 0.05em;
+}
+
+/* Typing cursor effect */
+.rui-hero-subtitle::after {
+  content: "_";
+  animation: rui-cursor-blink 1s infinite;
+}
+
+@keyframes rui-cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}

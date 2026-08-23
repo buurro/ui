@@ -1,0 +1,20 @@
+/* Loading text with animated dots */
+
+.rui-loading-dots {
+  color: var(--color-text-muted);
+  font-family: var(--font-terminal);
+  font-size: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.rui-loading-dots::after {
+  content: "...";
+  animation: rui-loading-dots 1.5s infinite;
+}
+
+@keyframes rui-loading-dots {
+  0% { content: "."; }
+  33% { content: ".."; }
+  66% { content: "..."; }
+}

@@ -1,0 +1,104 @@
+/* Modal */
+
+.rui-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Room to breathe on short viewports, and a scroll container for a tall
+     dialog so its actions never end up off-screen. */
+  padding: 1.5rem;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: rui-modal-fade 120ms ease-out;
+}
+
+.rui-modal {
+  position: relative;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border-bold);
+  border-radius: 4px;
+  padding: 1.75rem;
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  animation: rui-modal-rise 140ms ease-out;
+}
+
+.rui-modal:focus {
+  outline: none;
+}
+
+.rui-modal-sm { max-width: 24rem; }
+.rui-modal-md { max-width: 34rem; }
+.rui-modal-lg { max-width: 46rem; }
+
+.rui-modal-title {
+  margin: 0 2rem 1.25rem 0;
+  font-size: 0.875rem;
+}
+
+.rui-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.rui-modal-close:hover {
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .rui-modal-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rui-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+@keyframes rui-modal-fade {
+  from { opacity: 0; }
+}
+
+@keyframes rui-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .rui-modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .rui-modal {
+    padding: 1.25rem;
+  }
+
+  /* Stacked full-width actions: side-by-side buttons get too small to hit. */
+  .rui-modal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

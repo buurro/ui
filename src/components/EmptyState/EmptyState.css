@@ -1,0 +1,56 @@
+/* Empty state - dashed box */
+
+.rui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-bg-secondary);
+  border: 2px dashed var(--color-border);
+  border-radius: 0;
+}
+
+.rui-empty-state-compact {
+  padding: 1.25rem 1rem;
+  gap: 0.35rem;
+}
+
+.rui-empty-state-icon {
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.rui-empty-state-compact .rui-empty-state-icon {
+  font-size: 1.5rem;
+}
+
+.rui-empty-state-title {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.rui-empty-state-compact .rui-empty-state-title {
+  font-size: 1.25rem;
+}
+
+.rui-empty-state-body {
+  margin: 0;
+  /* Body copy in the body font: the terminal face is charming for one line
+     and hard work for a sentence explaining what to do next. */
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.rui-empty-state-action {
+  margin-top: 0.5rem;
+}

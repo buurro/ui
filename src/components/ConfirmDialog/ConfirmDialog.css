@@ -1,0 +1,25 @@
+/* Confirm dialog */
+
+.rui-confirm-body {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.rui-confirm-body p {
+  margin: 0 0 0.75rem;
+}
+
+.rui-confirm-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* What survives the action. Set apart so it reads as a fact, not fine print. */
+.rui-confirm-reassurance {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  background: var(--color-bg-secondary);
+  border-left: 3px solid var(--color-accent-green);
+}

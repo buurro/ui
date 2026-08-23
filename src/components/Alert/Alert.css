@@ -1,0 +1,123 @@
+/* Alert - inline message block */
+
+.rui-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  border-radius: 0;
+  border: 2px solid var(--color-border);
+  border-left-width: 5px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.rui-alert-icon {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.rui-alert-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rui-alert-title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.rui-alert-body p {
+  margin: 0 0 0.5rem;
+}
+
+.rui-alert-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rui-alert-action {
+  margin-top: 0.6rem;
+}
+
+.rui-alert-dismiss {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.rui-alert-dismiss:hover {
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .rui-alert-dismiss:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Variants */
+
+.rui-alert-error {
+  border-color: var(--color-danger);
+  background: #fef2f2;
+}
+
+.rui-alert-error .rui-alert-icon {
+  background: var(--color-danger);
+}
+
+[data-theme="dark"] .rui-alert-error {
+  background: #2a1010;
+  color: #fecaca;
+}
+
+.rui-alert-warning {
+  border-color: var(--color-accent-yellow);
+  background: #fffbeb;
+}
+
+.rui-alert-warning .rui-alert-icon {
+  background: var(--color-accent-yellow);
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .rui-alert-warning {
+  background: #2a2010;
+}
+
+.rui-alert-info {
+  border-color: var(--color-accent-blue);
+}
+
+.rui-alert-info .rui-alert-icon {
+  background: var(--color-accent-blue);
+}
+
+.rui-alert-success {
+  border-color: var(--color-accent-green);
+}
+
+.rui-alert-success .rui-alert-icon {
+  background: var(--color-accent-green);
+}

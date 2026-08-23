@@ -1,0 +1,186 @@
+/* Board - retro departures-board table */
+
+.rui-board {
+  background: var(--color-bg-secondary);
+  border: 3px solid var(--color-border-bold);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .rui-board {
+  background: #161412;
+}
+
+.rui-board-row {
+  display: grid;
+  grid-template-columns: var(--rui-board-columns);
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  animation: rui-board-row-in 0.15s ease-out both;
+}
+
+@keyframes rui-board-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rui-board-row:last-child {
+  border-bottom: none;
+}
+
+/* Zebra striping. Counted among data rows only, so the stripes land the same
+   way whether or not the board has a header. */
+.rui-board-row:nth-child(even of .rui-board-row:not(.rui-board-header-row)) {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+[data-theme="dark"]
+  .rui-board-row:nth-child(even of .rui-board-row:not(.rui-board-header-row)) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.rui-board-row.rui-dimmed {
+  opacity: 0.5;
+}
+
+.rui-board-header-row {
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  animation: none;
+  border-bottom: 2px solid var(--color-border-bold);
+}
+
+[data-theme="dark"] .rui-board-header-row {
+  background: #121010;
+  border-bottom-color: var(--color-border-bold);
+}
+
+.rui-board-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.rui-board-cell-wrap {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.rui-board-cell.rui-terminal {
+  font-family: var(--font-terminal);
+  font-weight: 400;
+}
+
+.rui-board-cell.rui-size-sm {
+  font-size: 1rem;
+}
+
+.rui-board-cell.rui-size-md {
+  font-size: 1.25rem;
+}
+
+.rui-board-cell.rui-size-lg {
+  font-size: 1.5rem;
+}
+
+.rui-board-cell.rui-align-center {
+  text-align: center;
+}
+
+.rui-board-cell.rui-align-end {
+  text-align: right;
+}
+
+.rui-board-cell.rui-tone-good {
+  color: var(--color-accent-green);
+}
+
+.rui-board-cell.rui-tone-warn {
+  color: var(--color-accent-yellow);
+}
+
+.rui-board-cell.rui-tone-bad {
+  color: var(--color-danger);
+}
+
+.rui-board-cell.rui-tone-muted {
+  color: var(--color-text-muted);
+}
+
+/* --- Stacked layout ------------------------------------------------------
+   Fixed rem columns cannot shrink to phone width; below the breakpoint each
+   row becomes a small card and every cell carries its column name. */
+
+.rui-board-stacks {
+  container-type: inline-size;
+}
+
+@container (max-width: 719px) {
+  /* The leading cell takes a line of its own; everything else flows after it
+     as "label: value" pairs. Stacking each cell as its own block turns a
+     four-column row into a five-line card, and a screenful into two. */
+  .rui-board-stacks .rui-board-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.1rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .rui-board-stacks .rui-board-cell {
+    flex: 0 0 auto;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: left;
+  }
+
+  .rui-board-stacks .rui-board-cell:first-child {
+    flex: 1 0 100%;
+  }
+
+  .rui-board-stacks .rui-board-cell[data-label]::before {
+    content: attr(data-label);
+    margin-right: 0.4rem;
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  /* A cell whose value is already self-describing (the release name) leads
+     the card and needs no label. */
+  .rui-board-stacks .rui-board-cell:first-child::before {
+    content: none;
+  }
+
+  /* Terminal-face values are set much larger than the label next to them. */
+  .rui-board-stacks .rui-board-cell.rui-terminal {
+    display: flex;
+    align-items: baseline;
+  }
+
+  /* Last, so it beats the `display: flex` the row rule above sets at the same
+     specificity: the column names live on the cells now. */
+  .rui-board-stacks .rui-board-row.rui-board-header-row {
+    display: none;
+  }
+}

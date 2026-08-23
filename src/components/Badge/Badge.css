@@ -1,0 +1,80 @@
+/* Badge/Tag - Matte tactile */
+
+.rui-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--color-border-bold);
+  border-radius: 0;
+  background: var(--color-bg-secondary);
+  /* Full-strength text: a neutral badge is still a label, and muted grey on
+     the secondary surface falls below AA at this size. */
+  color: var(--color-text);
+}
+
+.rui-badge-primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary-dark);
+}
+
+.rui-badge-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.rui-badge-warning {
+  background: #ffedd5;
+  color: #c2410c;
+  border-color: #c2410c;
+}
+
+.rui-badge-info {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.rui-badge-success {
+  background: var(--color-accent-green);
+  color: white;
+  border-color: #208050;
+}
+
+.rui-badge-yellow {
+  background: var(--color-accent-yellow);
+  color: var(--color-text);
+  border-color: #b07500;
+}
+
+[data-theme="dark"] .rui-badge-danger {
+  background: #7f1d1d;
+  color: #fecaca;
+  border-color: #fecaca;
+}
+
+[data-theme="dark"] .rui-badge-warning {
+  background: #7c2d12;
+  color: #fed7aa;
+  border-color: #fed7aa;
+}
+
+[data-theme="dark"] .rui-badge-info {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  border-color: #bfdbfe;
+}
+
+.rui-badge-pulse {
+  animation: rui-badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes rui-badge-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}

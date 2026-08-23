@@ -1,0 +1,71 @@
+/* Card - Matte tactile style with paper texture */
+
+.rui-card {
+  display: block;
+  position: relative;
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border-bold);
+  border-radius: 0;
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.rui-card-pad-md {
+  padding: 1rem;
+}
+
+.rui-card-pad-lg {
+  padding: 1.5rem;
+}
+
+/* Paper texture overlay */
+.rui-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--texture-paper);
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.rui-card-interactive {
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, border-color 0.1s ease-out;
+  cursor: pointer;
+}
+
+.rui-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.rui-card-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.rui-card-dashed {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+  border-style: dashed;
+}
+
+[data-theme="dark"] .rui-card::before {
+  opacity: 0.02;
+}
+
+[data-theme="dark"] .rui-card-interactive:hover,
+[data-theme="dark"] .rui-card-interactive:active {
+  transform: none;
+}
+
+[data-theme="dark"] .rui-card-interactive:hover {
+  box-shadow: var(--shadow-md), 0 0 12px var(--color-glow);
+}
+
+.rui-card-grid {
+  display: grid;
+}

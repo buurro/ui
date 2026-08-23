@@ -1,0 +1,39 @@
+/* DataList - label/value pairs */
+
+.rui-data-list {
+  margin: 0;
+}
+
+.rui-data-list dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.rui-data-list dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  /* Release names and paths have no spaces to break on. */
+  overflow-wrap: anywhere;
+}
+
+.rui-data-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.rui-data-list-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.rui-data-list-columns dd {
+  font-family: var(--font-terminal);
+  font-size: 1.4rem;
+  line-height: 1.1;
+}

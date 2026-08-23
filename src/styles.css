@@ -1,0 +1,5 @@
+/* retro-ui global stylesheet: design tokens + base element styles.
+   Component styles ship with the components themselves (imported per-component). */
+
+@import "./styles/tokens.css";
+@import "./styles/base.css";

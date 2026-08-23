@@ -1,0 +1,300 @@
+/* TopBar - Leather textured toolbar with stitching */
+
+.rui-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  /* The texture and stitching layers below are absolutely positioned. */
+  isolation: isolate;
+  padding: 0.75rem 2rem;
+  background: #a09080;
+  border-bottom: 3px solid #705848;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Leather texture overlay */
+.rui-topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--texture-noise);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Stitching line effect at bottom */
+.rui-topbar::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 1rem;
+  right: 1rem;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.2) 4px,
+    rgba(0, 0, 0, 0.2) 8px
+  );
+  pointer-events: none;
+}
+
+[data-theme="dark"] .rui-topbar {
+  background: #2a2018;
+  border-bottom-color: var(--color-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .rui-topbar::before {
+  opacity: 0.05;
+}
+
+[data-theme="dark"] .rui-topbar::after {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 4px,
+    rgba(255, 255, 255, 0.05) 4px,
+    rgba(255, 255, 255, 0.05) 8px
+  );
+}
+
+.rui-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  /* Lets the nav shrink and scroll rather than pushing the actions off. */
+  min-width: 0;
+}
+
+.rui-topbar-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Logo */
+.rui-topbar-logo,
+.rui-topbar-logo a {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #f0ebe0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.rui-topbar-logo a:hover {
+  color: var(--color-primary-light);
+  text-decoration: none;
+}
+
+[data-theme="dark"] .rui-topbar-logo,
+[data-theme="dark"] .rui-topbar-logo a {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .rui-topbar-logo a:hover {
+  color: var(--color-primary);
+  text-shadow: 0 0 10px var(--color-glow);
+}
+
+/* Nav */
+.rui-topbar-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.375rem;
+  /* No clipping at widths where the nav fits: the pills carry a 3px depth
+     shadow that an overflow container would shave off. Scrolling is set up
+     in the narrow breakpoint below, where it is actually needed. */
+  padding: 0.25rem 0;
+}
+
+.rui-topbar-nav a {
+  flex-shrink: 0;
+}
+
+/* Nav links - Matte tactile buttons */
+.rui-topbar-nav a {
+  position: relative;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 2px solid var(--color-border-bold);
+  background: var(--color-bg-secondary);
+  box-shadow:
+    0 3px 0 0 var(--color-border-bold),
+    0 3px 6px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: translateY(0);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background 0.1s;
+}
+
+.rui-topbar-nav a:focus-visible {
+  outline: none;
+  box-shadow:
+    0 3px 0 0 var(--color-border-bold),
+    var(--focus-ring);
+}
+
+.rui-topbar-nav a:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 0 0 var(--color-border-bold),
+    0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.rui-topbar-nav a:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 0 var(--color-border-bold),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Active nav - orange button with occasional neon flicker */
+.rui-topbar-nav a.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary-dark);
+  box-shadow:
+    0 3px 0 0 var(--color-primary-dark),
+    0 3px 6px rgba(0, 0, 0, 0.1),
+    0 0 8px var(--color-glow);
+  animation: rui-neon-flicker 25s ease-in-out 15s infinite;
+}
+
+.rui-topbar-nav a.active:hover {
+  background: var(--color-primary-hover);
+  box-shadow:
+    0 4px 0 0 var(--color-primary-dark),
+    0 4px 8px rgba(0, 0, 0, 0.12),
+    0 0 10px var(--color-glow);
+}
+
+.rui-topbar-nav a.active:active {
+  box-shadow:
+    0 1px 0 0 var(--color-primary-dark),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark mode nav */
+[data-theme="dark"] .rui-topbar-nav a {
+  background: var(--color-bg-secondary);
+  border-color: rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 3px 0 0 rgba(0, 0, 0, 0.7),
+    0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .rui-topbar-nav a:hover {
+  box-shadow:
+    0 4px 0 0 rgba(0, 0, 0, 0.7),
+    0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .rui-topbar-nav a:active {
+  box-shadow:
+    0 1px 0 0 rgba(0, 0, 0, 0.7),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .rui-topbar-nav a.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary-dark);
+  box-shadow:
+    0 3px 0 0 var(--color-primary-dark),
+    0 3px 6px rgba(0, 0, 0, 0.3),
+    0 0 16px var(--color-glow);
+}
+
+[data-theme="dark"] .rui-topbar-nav a.active:hover {
+  background: var(--color-primary-hover);
+  box-shadow:
+    0 4px 0 0 var(--color-primary-dark),
+    0 4px 8px rgba(0, 0, 0, 0.35),
+    0 0 20px var(--color-glow);
+}
+
+[data-theme="dark"] .rui-topbar-nav a.active:active {
+  box-shadow:
+    0 1px 0 0 var(--color-primary-dark),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Neon flicker easter egg - glowing elements occasionally flicker */
+@keyframes rui-neon-flicker {
+  0%, 100% { opacity: 1; }
+  0%, 92% { opacity: 1; }
+  92.5% { opacity: 0.4; }
+  93% { opacity: 1; }
+  93.5% { opacity: 0.7; }
+  94% { opacity: 1; }
+  94.3% { opacity: 0.5; }
+  94.6% { opacity: 1; }
+  95% { opacity: 0.8; }
+  95.5% { opacity: 1; }
+  96% { opacity: 0.6; }
+  96.3% { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .rui-topbar {
+    padding: 0.625rem 0.875rem;
+    gap: 0.75rem;
+  }
+
+  .rui-topbar-left {
+    gap: 0.875rem;
+  }
+
+  .rui-topbar-nav a {
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Six pill buttons do not fit a phone. Rather than hiding them behind a
+     menu — one more tap for every navigation — the row scrolls sideways.
+     No fade at the trailing edge: CSS cannot tell whether there is anything
+     to scroll to, so a static mask dims the last button at every width where
+     the nav happens to fit. A half-visible pill is the affordance. The bottom
+     padding keeps the pills' depth shadow inside the scroll container. */
+  .rui-topbar-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: -0.25rem;
+  }
+
+  .rui-topbar-nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  /* The wordmark is the least useful thing here once space runs out; the
+     first nav item already links home. */
+  .rui-topbar-logo {
+    display: none;
+  }
+}

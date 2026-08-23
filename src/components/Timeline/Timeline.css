@@ -1,0 +1,202 @@
+/* Timeline - date column, dot/connector line, event cards */
+
+.rui-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.rui-timeline-group {
+  display: grid;
+  grid-template-columns: 180px 40px 1fr;
+  gap: 0;
+  min-height: 80px;
+}
+
+@media (max-width: 768px) {
+  .rui-timeline-group {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .rui-timeline-line {
+    display: none;
+  }
+}
+
+.rui-timeline-group.rui-past {
+  opacity: 0.5;
+}
+
+.rui-timeline-group.rui-today .rui-timeline-date-content {
+  color: var(--color-primary);
+}
+
+/* Date column */
+.rui-timeline-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  text-align: right;
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+}
+
+@media (max-width: 768px) {
+  .rui-timeline-date {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-right: 0;
+    text-align: left;
+    position: static;
+  }
+}
+
+.rui-timeline-date-marker {
+  margin-bottom: 0.25rem;
+}
+
+.rui-timeline-date-content {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .rui-timeline-date-content {
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+}
+
+.rui-timeline-date-day {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.rui-timeline-date-full {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.rui-timeline-count {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Line column */
+.rui-timeline-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.rui-timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-border-bold);
+  margin-top: 0.625rem;
+  z-index: 1;
+}
+
+.rui-timeline-group.rui-today .rui-timeline-dot {
+  background: #dc2626;
+  box-shadow: 0 0 0 2px #991b1b, 0 0 12px rgba(220, 38, 38, 0.4);
+  animation: rui-timeline-pulse 2s ease-in-out infinite;
+}
+
+@keyframes rui-timeline-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #991b1b, 0 0 12px rgba(220, 38, 38, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #991b1b, 0 0 20px rgba(220, 38, 38, 0.6);
+  }
+}
+
+.rui-timeline-group.rui-tomorrow .rui-timeline-dot {
+  background: var(--color-accent-yellow);
+  box-shadow: 0 0 0 2px var(--color-border-bold);
+}
+
+.rui-timeline-group.rui-past .rui-timeline-dot {
+  background: var(--color-border);
+  box-shadow: 0 0 0 2px var(--color-border);
+}
+
+.rui-timeline-connector {
+  width: 2px;
+  flex: 1;
+  background: var(--color-border-bold);
+  margin-top: 4px;
+  margin-bottom: -4px;
+}
+
+.rui-timeline-group.rui-past .rui-timeline-connector {
+  background: var(--color-border);
+}
+
+/* Events column */
+.rui-timeline-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 0 2rem 1rem;
+}
+
+@media (max-width: 768px) {
+  .rui-timeline-events {
+    padding-left: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* Timeline card */
+.rui-timeline-card {
+  display: flex;
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border-bold);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.rui-timeline-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .rui-timeline-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.rui-timeline-card-accent {
+  width: 6px;
+  flex-shrink: 0;
+  background: var(--rui-accent-color, var(--color-primary));
+}
+
+.rui-timeline-card-content {
+  flex: 1;
+  padding: 1rem;
+  min-width: 0;
+}

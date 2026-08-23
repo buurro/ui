@@ -1,0 +1,97 @@
+/* Form controls - recessed inputs, chunky selects, micro-labels */
+
+.rui-input {
+  padding: 0.75rem 1rem;
+}
+
+.rui-input-terminal {
+  font-family: var(--font-terminal);
+  font-size: 1.25rem;
+}
+
+.rui-select {
+  padding: 0.5rem 1rem;
+  padding-right: 2.5rem;
+  border: 2px solid var(--color-border-bold);
+  border-radius: 0;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rui-select {
+  background-color: var(--color-bg-secondary);
+}
+
+.rui-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.rui-form-label {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+/* --- Checkbox ------------------------------------------------------------ */
+
+.rui-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+  /* The whole row is the target, not just the 16px box. */
+  padding: 0.25rem 0;
+}
+
+.rui-checkbox input {
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  /* The recessed inset styling for text inputs makes a checkbox unreadable. */
+  padding: 0;
+  box-shadow: none;
+  accent-color: var(--color-primary);
+  cursor: inherit;
+}
+
+.rui-checkbox-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.rui-checkbox-hint {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.rui-checkbox-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* --- Field hints and errors ---------------------------------------------- */
+
+.rui-form-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.rui-form-error {
+  color: var(--color-danger);
+}

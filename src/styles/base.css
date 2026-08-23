@@ -1,0 +1,172 @@
+/* retro-ui base styles.
+   Opinionated element-level defaults: body, links, headings, form controls.
+   Import via styles.css. Requires tokens.css. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* The background lives here, not on html, and a consumer that sets a
+     background on html (a common anti-FOUC trick) stops body's from
+     propagating to the canvas. Without a viewport-height floor the gradient
+     would then stop wherever the content happens to end. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    var(--texture-linen),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(0, 0, 0, 0.05) 100%);
+  background-blend-mode: overlay, normal;
+  transition: background-color 0.2s, color 0.2s;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* A single visible focus target for every interactive element. Components
+   that draw their own ring opt out by re-declaring :focus-visible. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 3px;
+}
+
+/* Skip link: the nav is six controls deep on every page, so keyboard users
+   need a way past it. Visible only once focused. */
+.rui-skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.625rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border-bold);
+  transform: translateY(-200%);
+}
+
+.rui-skip-link:focus {
+  transform: translateY(0);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Form elements - Recessed inset style */
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  background: #ffffff;
+  color: var(--color-text);
+  box-shadow: var(--inset-shadow);
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow:
+    var(--inset-shadow),
+    0 0 0 2px rgba(245, 78, 0, 0.15);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--focus-ring-color);
+  box-shadow:
+    var(--inset-shadow),
+    0 0 0 3px var(--focus-ring-color);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #1a1614;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus {
+  box-shadow:
+    var(--inset-shadow),
+    0 0 0 2px rgba(255, 107, 44, 0.25);
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Select dropdown arrow styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+/* Headings - pixel font only for hero/display, body font for page titles */
+h1 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  margin: 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+h2,
+h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 0.875rem;
+}
+
+h3 {
+  font-size: 0.75rem;
+}

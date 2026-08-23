@@ -1,0 +1,39 @@
+/* Terminal-style loading placeholder with glitchy CRT feel */
+
+.rui-loading-placeholder {
+  padding: 1rem;
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border-bold);
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.rui-loading-placeholder::before {
+  content: attr(data-message) "...";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: rui-crt-jitter 0.15s steps(2) infinite;
+  animation-delay: var(--rui-jitter-delay, 0ms);
+}
+
+@keyframes rui-crt-jitter {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(calc(-50% + 1px), calc(-50% - 1px));
+  }
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}

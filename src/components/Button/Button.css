@@ -1,0 +1,307 @@
+/* Button - Tactile 3D arcade style */
+
+.rui-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--color-border-bold);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  /* Depth shadow + soft shadow */
+  box-shadow:
+    0 4px 0 0 var(--color-border-bold),
+    0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(0);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  margin-bottom: 4px; /* Account for shadow in layout */
+}
+
+/* Surface texture overlay */
+.rui-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--btn-surface);
+  pointer-events: none;
+}
+
+.rui-btn-content {
+  position: relative;
+  z-index: 1;
+}
+
+.rui-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 4px 0 0 var(--color-border-bold),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    var(--focus-ring);
+}
+
+/* Compact size for dense rows (tables, cards). */
+.rui-btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.6875rem;
+  box-shadow:
+    0 3px 0 0 var(--color-border-bold),
+    0 3px 6px rgba(0, 0, 0, 0.12);
+  margin-bottom: 3px;
+}
+
+.rui-btn-icon {
+  padding: 0.5rem;
+  min-width: 2.25rem;
+}
+
+.rui-btn-sm.rui-btn-icon {
+  padding: 0.375rem;
+  min-width: 1.85rem;
+}
+
+/* Loading: the label stays laid out so the button keeps its width. */
+.rui-btn-loading {
+  cursor: progress;
+  pointer-events: none;
+}
+
+.rui-btn-loading .rui-btn-content {
+  visibility: hidden;
+}
+
+.rui-btn-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.85em;
+  height: 0.85em;
+  margin: -0.425em 0 0 -0.425em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rui-btn-spin 0.6s linear infinite;
+}
+
+@keyframes rui-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover - button rises up */
+.rui-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  text-decoration: none;
+  box-shadow:
+    0 6px 0 0 var(--color-border-bold),
+    0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Active - button presses down */
+.rui-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 0 var(--color-border-bold),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.rui-btn:active:not(:disabled)::before {
+  background: var(--btn-surface-pressed);
+}
+
+/* Primary variant */
+.rui-btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary-dark);
+  box-shadow:
+    0 4px 0 0 var(--color-primary-dark),
+    0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.rui-btn-primary::before {
+  background: var(--btn-surface-primary);
+}
+
+.rui-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow:
+    0 6px 0 0 var(--color-primary-dark),
+    0 6px 12px rgba(0, 0, 0, 0.18),
+    0 0 15px var(--color-glow);
+}
+
+.rui-btn-primary:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 0 var(--color-primary-dark),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Secondary variant */
+.rui-btn-secondary {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.rui-btn-secondary:hover:not(:disabled) {
+  background: #f0f0e8;
+}
+
+/* Danger variant - destructive actions only */
+.rui-btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+  border-color: #7f1d1d;
+  box-shadow:
+    0 4px 0 0 #7f1d1d,
+    0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.rui-btn-danger::before {
+  background: var(--btn-surface-primary);
+}
+
+.rui-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  box-shadow:
+    0 6px 0 0 #7f1d1d,
+    0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+.rui-btn-danger:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 0 #7f1d1d,
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.rui-btn-danger:focus-visible {
+  box-shadow:
+    0 4px 0 0 #7f1d1d,
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    var(--focus-ring);
+}
+
+/* Ghost variant - quiet text button.
+   Full-strength text, not muted: a ghost button that reads as disabled is
+   the most common reason a real action goes unnoticed. The quiet comes from
+   having no border or shadow, not from low contrast. */
+.rui-btn-ghost {
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+  /* Matches the depth shadow the other variants reserve, so a ghost button
+     sitting in a row with them lines up on the same baseline. */
+  margin-bottom: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 0.6875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 0.25em;
+  transition: color 0.1s, background 0.1s;
+}
+
+.rui-btn-ghost::before {
+  content: none;
+}
+
+.rui-btn-ghost:hover:not(:disabled) {
+  color: var(--color-primary);
+  background: rgba(0, 0, 0, 0.05);
+  text-decoration-color: currentColor;
+  transform: none;
+  box-shadow: none;
+}
+
+.rui-btn-ghost:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.rui-btn-ghost:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rui-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Disabled state */
+.rui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow:
+    0 2px 0 0 var(--color-border-bold),
+    0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.rui-btn-ghost:disabled {
+  box-shadow: none !important;
+}
+
+/* Dark mode */
+[data-theme="dark"] .rui-btn {
+  box-shadow:
+    0 4px 0 0 rgba(0, 0, 0, 0.7),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .rui-btn-ghost {
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rui-btn:hover:not(:disabled) {
+  box-shadow:
+    0 6px 0 0 rgba(0, 0, 0, 0.7),
+    0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .rui-btn-ghost:hover:not(:disabled) {
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rui-btn:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 0 rgba(0, 0, 0, 0.7),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .rui-btn-secondary {
+  background: var(--color-bg-secondary);
+}
+
+[data-theme="dark"] .rui-btn-secondary:hover:not(:disabled) {
+  background: #302820;
+}
+
+[data-theme="dark"] .rui-btn-primary {
+  box-shadow:
+    0 4px 0 0 var(--color-primary-dark),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .rui-btn-primary:hover:not(:disabled) {
+  box-shadow:
+    0 6px 0 0 var(--color-primary-dark),
+    0 6px 12px rgba(0, 0, 0, 0.35),
+    0 0 15px var(--color-glow);
+}
+
+[data-theme="dark"] .rui-btn-primary:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 0 var(--color-primary-dark),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,11 @@
+/* Last updated timestamp caption */
+
+.rui-last-updated {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
