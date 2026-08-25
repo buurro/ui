@@ -86,6 +86,34 @@ export {
 } from "./components/DataList/DataList";
 export { TopBar, type TopBarProps } from "./components/TopBar/TopBar";
 export { ThemeToggle, type ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
+export {
+  AppShell,
+  Sidebar,
+  SidebarItem,
+  SidebarBadge,
+  SidebarDivider,
+  SidebarStatus,
+  type AppShellProps,
+  type SidebarProps,
+  type SidebarItemProps,
+  type SidebarBadgeProps,
+  type SidebarStatusProps,
+  type SidebarTone,
+} from "./components/Sidebar/Sidebar";
+export { TabBar, TabBarItem, type TabBarProps, type TabBarItemProps } from "./components/TabBar/TabBar";
+export {
+  IconGrid,
+  IconTv,
+  IconLibrary,
+  IconActivity,
+  IconSearch,
+  IconSettings,
+  IconMoon,
+  IconSun,
+  IconMenu,
+  type IconProps,
+} from "./icons";
 export { LastUpdated, type LastUpdatedProps } from "./components/LastUpdated/LastUpdated";
 export { useDarkMode } from "./hooks/useDarkMode";
+export { useSidebarCollapsed } from "./hooks/useSidebarCollapsed";
 export { cx } from "./cx";

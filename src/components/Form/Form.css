@@ -35,7 +35,7 @@
 
 .rui-form-label {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -74,7 +74,7 @@
 }
 
 .rui-checkbox-hint {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 
@@ -87,11 +87,11 @@
 
 .rui-form-hint {
   margin: 0.35rem 0 0;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 .rui-form-error {
-  color: var(--color-danger);
+  color: var(--color-danger-text);
 }

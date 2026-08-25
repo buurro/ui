@@ -1,0 +1,538 @@
+/* Sidebar - Leather vertical toolbar with stitching down its edge.
+   Same material as the TopBar, rotated. Idle rows are flat on the leather;
+   only the current page is a physical, lit button — six stacked arcade
+   buttons would be too heavy a column. */
+
+.rui-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.rui-shell-content {
+  min-width: 0;
+}
+
+.rui-sidebar {
+  --rui-sidebar-width: 240px;
+  --rui-sidebar-rail: 56px;
+  /* Cream on a darker leather: on the old #a09080 it was 2.6:1, here 5.9:1. */
+  --rui-sidebar-ink: #f0ebe0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: var(--rui-sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  background: #665646;
+  border-right: 3px solid #4e3e2e;
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.15),
+    2px 0 4px rgba(0, 0, 0, 0.15);
+  transition: width 0.18s ease-out;
+}
+
+.rui-sidebar-collapsed {
+  width: var(--rui-sidebar-rail);
+}
+
+/* Leather texture overlay */
+.rui-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--texture-noise);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Stitching along the edge */
+.rui-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  right: 4px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.2) 4px,
+    rgba(0, 0, 0, 0.2) 8px
+  );
+  pointer-events: none;
+}
+
+.rui-sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="dark"] .rui-sidebar {
+  --rui-sidebar-ink: var(--color-text);
+  background: #2a2018;
+  border-right-color: var(--color-border);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.05),
+    2px 0 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .rui-sidebar::before {
+  opacity: 0.05;
+}
+
+[data-theme="dark"] .rui-sidebar::after {
+  background: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 4px,
+    rgba(255, 255, 255, 0.05) 4px,
+    rgba(255, 255, 255, 0.05) 8px
+  );
+}
+
+/* --- Header ---------------------------------------------------------------- */
+
+.rui-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 56px;
+  padding: 0 0.5rem 0 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.rui-sidebar-logo,
+.rui-sidebar-logo a {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--rui-sidebar-ink);
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.rui-sidebar-logo a:hover {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+[data-theme="dark"] .rui-sidebar-logo a:hover {
+  color: var(--color-primary);
+  text-shadow: 0 0 10px var(--color-glow);
+}
+
+.rui-sidebar-toggle {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--rui-sidebar-ink);
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.rui-sidebar-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rui-sidebar-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.rui-sidebar-collapsed .rui-sidebar-head {
+  padding: 0;
+  justify-content: center;
+}
+
+.rui-sidebar-collapsed .rui-sidebar-logo {
+  display: none;
+}
+
+/* Phone-only slot; see the breakpoint at the bottom. */
+.rui-sidebar-mobile-actions {
+  display: none;
+}
+
+/* --- Items ----------------------------------------------------------------- */
+
+.rui-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* No overflow container on the nav: overflow-y: auto would also clip on the
+   x axis and swallow the rail tooltips, which hang outside the sidebar. */
+.rui-sidebar-nav,
+.rui-sidebar-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.75rem 0.5rem;
+}
+
+.rui-sidebar-foot {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.rui-sidebar-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  height: 40px;
+  padding: 0 0.6rem;
+  margin: 0;
+  color: var(--rui-sidebar-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.rui-sidebar-item:hover {
+  color: var(--rui-sidebar-ink);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rui-sidebar-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.rui-sidebar-icon {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 20px;
+  height: 20px;
+  font-size: 18px;
+}
+
+.rui-sidebar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The current page: the lit orange button, with the TopBar's flicker. */
+.rui-sidebar-item.active,
+.rui-sidebar-item[aria-current="page"] {
+  color: var(--color-on-primary);
+  background: var(--color-primary-fill);
+  border-color: var(--color-primary-dark);
+  box-shadow:
+    0 3px 0 0 var(--color-primary-dark),
+    0 0 10px var(--color-glow);
+  animation: rui-neon-flicker 25s ease-in-out 15s infinite;
+}
+
+.rui-sidebar-item.active:hover,
+.rui-sidebar-item[aria-current="page"]:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary-hover);
+}
+
+[data-theme="dark"] .rui-sidebar-item.active,
+[data-theme="dark"] .rui-sidebar-item[aria-current="page"] {
+  box-shadow:
+    0 3px 0 0 var(--color-primary-dark),
+    0 0 16px var(--color-glow);
+}
+
+.rui-sidebar-badges {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.rui-sidebar-badge {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 3px;
+}
+
+.rui-sidebar-badge-danger {
+  background: var(--color-danger-fill);
+}
+
+.rui-sidebar-badge-warning {
+  color: #1a1a1a;
+  background: var(--color-accent-yellow);
+}
+
+.rui-sidebar-divider {
+  height: 1px;
+  margin: 0.5rem 0.25rem;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* --- Rail ------------------------------------------------------------------ */
+
+.rui-sidebar-collapsed .rui-sidebar-item {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  padding: 0;
+}
+
+/* Hidden visually, kept for the accessible name: the tooltip below is a
+   pseudo-element and screen readers never see it. */
+.rui-sidebar-collapsed .rui-sidebar-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.rui-sidebar-collapsed .rui-sidebar-badges {
+  display: none;
+}
+
+/* A hidden badge becomes a dot on the icon's corner. */
+.rui-sidebar-collapsed .rui-sidebar-item[data-attention]::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 2px #665646;
+}
+
+[data-theme="dark"] .rui-sidebar-collapsed .rui-sidebar-item[data-attention]::after {
+  box-shadow: 0 0 0 2px #2a2018;
+}
+
+.rui-sidebar-collapsed .rui-sidebar-item[data-attention="danger"]::after {
+  background: var(--color-danger);
+}
+
+.rui-sidebar-collapsed .rui-sidebar-item[data-attention="warning"]::after {
+  background: var(--color-accent-yellow);
+}
+
+/* Tooltip: the label, on hover and on keyboard focus alike. */
+.rui-sidebar-collapsed .rui-sidebar-item::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.72rem;
+  color: #f0ebe0;
+  background: var(--color-border-bold);
+  border-radius: 3px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+  z-index: 5;
+}
+
+.rui-sidebar-collapsed .rui-sidebar-item:hover::before,
+.rui-sidebar-collapsed .rui-sidebar-item:focus-visible::before {
+  opacity: 1;
+}
+
+/* --- Status line ----------------------------------------------------------- */
+
+.rui-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-terminal);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--rui-sidebar-ink);
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.rui-sidebar-status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rui-sidebar-status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-green);
+  box-shadow: 0 0 6px var(--color-accent-green);
+}
+
+.rui-sidebar-status-warning .rui-sidebar-status-dot {
+  background: var(--color-accent-yellow);
+  box-shadow: 0 0 6px var(--color-accent-yellow);
+}
+
+.rui-sidebar-status-danger .rui-sidebar-status-dot {
+  background: var(--color-danger);
+  box-shadow: 0 0 6px var(--color-danger);
+}
+
+.rui-sidebar-collapsed .rui-sidebar-status {
+  justify-content: center;
+  padding: 0.35rem 0;
+}
+
+.rui-sidebar-collapsed .rui-sidebar-status-text {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rui-sidebar,
+  .rui-sidebar-item {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* --- Phones ---------------------------------------------------------------
+   Below 720px (where Board rows also become cards) the sidebar is a slim
+   top strip — wordmark and `mobileActions` — and navigation is the TabBar.
+   No drawer: hidden navigation gets about half the use of visible
+   navigation. */
+
+@media (max-width: 719px) {
+  .rui-shell {
+    grid-template-columns: minmax(0, 1fr);
+    /* Room for the fixed TabBar. */
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .rui-sidebar,
+  .rui-sidebar-collapsed {
+    width: auto;
+    height: auto;
+    border-right: none;
+    border-bottom: 3px solid #4e3e2e;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  [data-theme="dark"] .rui-sidebar {
+    border-bottom-color: var(--color-border);
+  }
+
+  /* Stitching runs along the bottom, like the TopBar's. */
+  .rui-sidebar::after {
+    top: auto;
+    right: 1rem;
+    left: 1rem;
+    bottom: 4px;
+    width: auto;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 4px,
+      rgba(0, 0, 0, 0.2) 4px,
+      rgba(0, 0, 0, 0.2) 8px
+    );
+  }
+
+  .rui-sidebar-head,
+  .rui-sidebar-collapsed .rui-sidebar-head {
+    height: 48px;
+    padding: 0 0.5rem 0 0.875rem;
+    justify-content: space-between;
+    border-bottom: none;
+  }
+
+  .rui-sidebar-collapsed .rui-sidebar-logo {
+    display: block;
+  }
+
+  .rui-sidebar-toggle,
+  .rui-sidebar-body {
+    display: none;
+  }
+
+  .rui-sidebar-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* An item placed in mobileActions is a square icon button. */
+  .rui-sidebar-mobile-actions .rui-sidebar-item {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 40px;
+    padding: 0;
+  }
+
+  .rui-sidebar-mobile-actions .rui-sidebar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .rui-sidebar-mobile-actions .rui-sidebar-badges {
+    display: none;
+  }
+
+  .rui-sidebar-mobile-actions .rui-sidebar-item[data-attention]::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-danger);
+    box-shadow: 0 0 0 2px #665646;
+  }
+
+  .rui-sidebar-mobile-actions .rui-sidebar-item[data-attention="warning"]::after {
+    background: var(--color-accent-yellow);
+  }
+
+  [data-theme="dark"] .rui-sidebar-mobile-actions .rui-sidebar-item[data-attention]::after {
+    box-shadow: 0 0 0 2px #2a2018;
+  }
+}

@@ -15,8 +15,10 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.7;
+  /* 15px: Space Mono is wide but short in the x-height; 14px monospace sits
+     under the 15-25px web range and costs reading speed. */
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--color-text);
   background-color: var(--color-bg);
   background-image:
@@ -27,10 +29,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Inline links: colour *and* underline. The brand orange on the ground is
+   2.1:1, so links use the darker link colour; the underline is what a
+   colour-blind reader has. Block links (nav, cards, buttons) opt out below. */
 a {
-  color: var(--color-primary);
-  text-decoration: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
   font-weight: 500;
+}
+
+.rui-btn,
+.rui-skip-link,
+.rui-stat-card-link,
+.rui-topbar-logo a,
+.rui-topbar-nav a,
+.rui-sidebar-logo a,
+.rui-sidebar-item,
+.rui-tabbar-item {
+  text-decoration: none;
 }
 
 /* A single visible focus target for every interactive element. Components
@@ -77,7 +95,7 @@ a {
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* Form elements - Recessed inset style */
@@ -169,4 +187,36 @@ h2 {
 
 h3 {
   font-size: 0.75rem;
+}
+
+/* Neon flicker easter egg - glowing elements (the TopBar's and the Sidebar's
+   active item) occasionally flicker. Lives here because either component may
+   be the only one imported. */
+@keyframes rui-neon-flicker {
+  0%, 100% { opacity: 1; }
+  0%, 92% { opacity: 1; }
+  92.5% { opacity: 0.4; }
+  93% { opacity: 1; }
+  93.5% { opacity: 0.7; }
+  94% { opacity: 1; }
+  94.3% { opacity: 0.5; }
+  94.6% { opacity: 1; }
+  95% { opacity: 0.8; }
+  95.5% { opacity: 1; }
+  96% { opacity: 0.6; }
+  96.3% { opacity: 1; }
+}
+
+/* Motion is a preference. The flicker, the CRT jitter and the pulses are
+   periodic and unprompted, on the element being read; one rule turns every
+   animation and transition into a single instant frame. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

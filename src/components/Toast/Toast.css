@@ -98,3 +98,7 @@
     width: auto;
   }
 }
+
+.rui-toast-success .rui-toast-icon {
+  color: #1a1a1a;
+}

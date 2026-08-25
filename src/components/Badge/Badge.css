@@ -4,7 +4,7 @@
   display: inline-block;
   padding: 0.25rem 0.625rem;
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -17,8 +17,8 @@
 }
 
 .rui-badge-primary {
-  background: var(--color-primary);
-  color: white;
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary);
   border-color: var(--color-primary-dark);
 }
 
@@ -41,8 +41,9 @@
 }
 
 .rui-badge-success {
-  background: var(--color-accent-green);
-  color: white;
+  /* White on the bright green is 3.2:1; on the darker fill it is 5.3:1. */
+  background: var(--color-success-fill);
+  color: var(--color-on-success);
   border-color: #208050;
 }
 

@@ -22,7 +22,7 @@
   margin-top: 0.15rem;
   display: grid;
   place-items: center;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #fff;
   border-radius: 50%;
@@ -120,4 +120,11 @@
 
 .rui-alert-success .rui-alert-icon {
   background: var(--color-accent-green);
+}
+
+/* A white glyph on the yellow disc is 1.9:1 and on the green 2.7:1; the
+   dark ink clears the 3:1 non-text floor on both. */
+.rui-alert-warning .rui-alert-icon,
+.rui-alert-success .rui-alert-icon {
+  color: #1a1a1a;
 }

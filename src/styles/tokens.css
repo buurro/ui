@@ -4,22 +4,40 @@
 
 :root {
   /* Skeuomorphic iOS-inspired palette */
-  --color-bg: #c8cabc;
+  --color-bg: #d6d8cc;
   --color-bg-secondary: #e8e9e4;
   --color-text: #1a1a1a;
-  --color-text-muted: #4a4a4a;
+  --color-text-muted: #333333;
   --color-border: #a8a9a0;
   --color-border-bold: #2a2a2a;
   --color-primary: #f54e00;
   --color-primary-hover: #e04500;
-  --color-primary-dark: #b33a00;
+  --color-primary-dark: #993000;
   --color-primary-light: #fff4f0;
-  --color-accent-blue: #1d4aff;
+  --color-accent-blue: #1a3fd6;
   --color-accent-yellow: #f7a501;
   --color-accent-green: #30a46c;
   --color-accent-purple: #8b5cf6;
   --color-danger: #ef4444;
   --color-glow: rgba(245, 78, 0, 0.4);
+
+  /* Text on colour. The brand orange stays for glows, rings and the wordmark;
+     a control that carries a label needs a fill its ink can pass on: white on
+     #f54e00 is 3.5:1, on #cc3d00 it is 5.0:1. Semantic colours as *text* get
+     a darker grade — the bright ones are fills and indicators. */
+  --color-primary-fill: #cc3d00;
+  --color-on-primary: #ffffff;
+  --color-link: #993000;
+  --color-danger-fill: #c62828;
+  --color-on-danger: #ffffff;
+  --color-success-fill: #1b6b43;
+  --color-on-success: #ffffff;
+  --color-on-warning: #1a1a1a;
+  --color-on-info: #ffffff;
+  --color-success-text: #1b6b43;
+  --color-warning-text: #7a4f00;
+  --color-danger-text: #b71c1c;
+  --color-info-text: #1a3fd6;
 
   /* Skeuomorphic shadows - soft and realistic */
   --shadow-sm:
@@ -97,7 +115,7 @@
   --color-bg: #1a1612;
   --color-bg-secondary: #252018;
   --color-text: #f0ebe0;
-  --color-text-muted: #9a918a;
+  --color-text-muted: #d8cfc4;
   --color-border: #3a3530;
   --color-border-bold: #0a0806;
   --color-primary: #ff6b2c;
@@ -109,6 +127,22 @@
   --color-accent-green: #5cb85c;
   --color-accent-purple: #a78bfa;
   --color-glow: rgba(255, 107, 44, 0.6);
+
+  /* White on #ff6b2c is 2.8:1 and dark ink on it only Lc 49; white on the
+     deeper #c24000 is 5.2:1 / Lc 80 and still reads as the lit orange. */
+  --color-primary-fill: #c24000;
+  --color-on-primary: #ffffff;
+  --color-link: #ff8552;
+  --color-danger-fill: #c62828;
+  --color-on-danger: #ffffff;
+  --color-success-fill: #2a7a4a;
+  --color-on-success: #ffffff;
+  --color-on-warning: #1a1612;
+  --color-on-info: #1a1612;
+  --color-success-text: #7ccf7c;
+  --color-warning-text: #ffb020;
+  --color-danger-text: #ffa8a8;
+  --color-info-text: #8fb4ff;
 
   --focus-ring-color: #8fb4ff;
 

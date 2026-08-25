@@ -44,6 +44,14 @@ hook manages it (localStorage persistence + OS preference fallback). To avoid a
 flash of the wrong theme, replicate the attribute logic in a blocking inline
 script in your `index.html`.
 
+Text on colour has its own tokens, and they are what keeps the library at
+WCAG AA in both themes: `--color-primary` is the brand (glows, rings, the
+wordmark), `--color-primary-fill` / `--color-on-primary` are a labelled
+control, `--color-link` is inline text, and `--color-success-text` /
+`--color-warning-text` / `--color-danger-text` / `--color-info-text` are the
+semantic colours *as text* (the bright `--color-accent-*` values are fills
+and indicators). If you override one, measure the pair it sits on.
+
 Overriding the look = overriding tokens:
 
 ```css
@@ -68,5 +76,8 @@ Button, Badge, Card/CardGrid, Input/Select/FormField, SegmentedControl,
 PageHeader, Hero, DisplayHeading/TerminalText, StatCard, SummaryBar,
 ProgressBar, Legend, Alert, LoadingDots, EmptyState, LoadingPlaceholder,
 Skeleton, Timeline/TimelineGroup/TimelineCard, Board/BoardRow/BoardCell,
-Modal/ModalActions, TopBar, ThemeToggle, LastUpdated. Plus the `useDarkMode`
-hook and the `cx` class-name helper.
+Modal/ModalActions, TopBar, ThemeToggle, LastUpdated,
+AppShell/Sidebar/SidebarItem/SidebarBadge/SidebarDivider/SidebarStatus,
+TabBar/TabBarItem, and a small set of nav icons (`IconGrid`, `IconTv`, ...).
+Plus the `useDarkMode` and `useSidebarCollapsed` hooks and the `cx` class-name
+helper.

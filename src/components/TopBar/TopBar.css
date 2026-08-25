@@ -11,8 +11,8 @@
   /* The texture and stitching layers below are absolutely positioned. */
   isolation: isolate;
   padding: 0.75rem 2rem;
-  background: #a09080;
-  border-bottom: 3px solid #705848;
+  background: #665646;
+  border-bottom: 3px solid #4e3e2e;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.15),
     inset 0 -1px 0 rgba(0, 0, 0, 0.1),
@@ -94,6 +94,7 @@
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 700;
+  /* Cream on the darker leather is 5.9:1; on the old lighter one it was 2.6:1. */
   color: #f0ebe0;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -101,7 +102,7 @@
 }
 
 .rui-topbar-logo a:hover {
-  color: var(--color-primary-light);
+  color: var(--color-link);
   text-decoration: none;
 }
 
@@ -137,7 +138,7 @@
   color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   padding: 0.5rem 1rem;
   border-radius: 4px;
   border: 2px solid var(--color-border-bold);
@@ -175,8 +176,8 @@
 
 /* Active nav - orange button with occasional neon flicker */
 .rui-topbar-nav a.active {
-  background: var(--color-primary);
-  color: white;
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary);
   border-color: var(--color-primary-dark);
   box-shadow:
     0 3px 0 0 var(--color-primary-dark),
@@ -241,22 +242,6 @@
   box-shadow:
     0 1px 0 0 var(--color-primary-dark),
     0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-/* Neon flicker easter egg - glowing elements occasionally flicker */
-@keyframes rui-neon-flicker {
-  0%, 100% { opacity: 1; }
-  0%, 92% { opacity: 1; }
-  92.5% { opacity: 0.4; }
-  93% { opacity: 1; }
-  93.5% { opacity: 0.7; }
-  94% { opacity: 1; }
-  94.3% { opacity: 0.5; }
-  94.6% { opacity: 1; }
-  95% { opacity: 0.8; }
-  95.5% { opacity: 1; }
-  96% { opacity: 0.6; }
-  96.3% { opacity: 1; }
 }
 
 @media (max-width: 900px) {

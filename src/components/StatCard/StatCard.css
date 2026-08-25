@@ -41,13 +41,15 @@
   font-family: var(--font-terminal);
   font-size: 2.5rem;
   font-weight: 400;
-  color: var(--color-primary);
+  /* The link colour is the orange that passes as text in both themes; the
+     fill is a surface colour and vanishes on the dark card. */
+  color: var(--color-link);
   line-height: 1;
 }
 
-.rui-stat-good .rui-stat-value { color: var(--color-accent-green); }
-.rui-stat-warn .rui-stat-value { color: var(--color-accent-yellow); }
-.rui-stat-bad  .rui-stat-value { color: var(--color-danger); }
+.rui-stat-good .rui-stat-value { color: var(--color-success-text); }
+.rui-stat-warn .rui-stat-value { color: var(--color-warning-text); }
+.rui-stat-bad  .rui-stat-value { color: var(--color-danger-text); }
 
 /* A failure count that is not zero should look different from the border. */
 .rui-stat-bad {
@@ -56,7 +58,7 @@
 
 .rui-stat-label {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-text);
   text-transform: uppercase;
@@ -65,14 +67,14 @@
 
 .rui-stat-detail {
   font-family: var(--font-terminal);
-  font-size: 1rem;
+  font-size: 1.25rem;
   line-height: 1.2;
   color: var(--color-text-muted);
 }
 
 .rui-stat-footer {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-text-muted);
