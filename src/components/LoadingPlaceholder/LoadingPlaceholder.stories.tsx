@@ -20,3 +20,7 @@ export const BarSized: Story = {
 export const CustomMessages: Story = {
   args: { height: 200, messages: ["DIALING MODEM", "PRESS PLAY ON TAPE"] },
 };
+
+export const Immediate: Story = {
+  args: { delay: 0 },
+};

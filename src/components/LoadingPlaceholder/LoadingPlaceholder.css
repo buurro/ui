@@ -8,6 +8,18 @@
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  /* Keeps its space but stays invisible until the delay passes. Reduced
+     motion shortens durations, not delays, so this survives it. */
+  animation: rui-loading-appear 0.01ms var(--rui-appear-delay, 0ms) both;
+}
+
+@keyframes rui-loading-appear {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
 }
 
 .rui-loading-placeholder::before {

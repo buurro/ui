@@ -82,6 +82,12 @@
   text-overflow: clip;
 }
 
+/* A raised button lifts and grows its shadow on hover; clipping the cell
+   for the ellipsis would cut it off. Ghost buttons don't lift. */
+.rui-board-cell:has(> .rui-btn:not(.rui-btn-ghost)) {
+  overflow: visible;
+}
+
 .rui-board-cell.rui-terminal {
   font-family: var(--font-terminal);
   font-weight: 400;
